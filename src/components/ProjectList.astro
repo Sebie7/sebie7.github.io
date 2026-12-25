@@ -1,0 +1,12 @@
+---
+const { projects } = Astro.props;
+---
+<ul class="projects">
+  {projects.map((p) => (
+    <li>
+      <h3>{p.link ? <a href={p.link}>{p.name}</a> : p.name}</h3>
+      <p>{p.summary}</p>
+      <p class="with">Made with {p.made_with.join(', ')}</p>
+    </li>
+  ))}
+</ul>

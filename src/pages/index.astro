@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { allPosts } from '../lib/posts';
+import me from '../../me.json';
+import projects from '../../projects.json';
+const posts = await allPosts();
+---
+<Base>
+  <section class="hero">
+    <svg class="seven" viewBox="0 0 40 38" aria-hidden="true"><path d="M0 0h40v9L20 38H7L26 10H0z" /></svg>
+    <h1>{me.name}</h1>
+    <p>{me.headline}</p>
+    <div class="go">
+      <a class="btn" href="/writeups/">Read the writeups</a>
+      <a href="/about/">More about me</a>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>Latest writeups</h2>{posts.length > 6 && <a href="/writeups/">All {posts.length} writeups</a>}</div>
+    <PostList posts={posts.slice(0, 6)} />
+  </section>
+  <section>
+    <div class="head"><h2>Projects</h2></div>
+    <ProjectList projects={projects.slice(0, 4)} />
+  </section>
+</Base>

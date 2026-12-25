@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import me from '../../me.json';
+---
+<Base title="About">
+  <h1 class="page">About me</h1>
+  <div class="prose">
+    {me.about.map((p) => <p>{p}</p>)}
+    <h2>What I work on</h2>
+    <ul>{me.focus.map((f) => <li>{f}</li>)}</ul>
+    <h2>Find me</h2>
+    <ul>{me.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}</ul>
+  </div>
+</Base>

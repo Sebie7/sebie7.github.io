@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { allPosts, day } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const ar = d.lang === 'ar';
+const toc = headings.filter((h) => h.depth === 2);
+const facts = [
+  ['Platform', d.platform], ['Category', d.category], ['Difficulty', d.difficulty], ['Tools', d.tools.join(', ')],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.summary} type="article">
+  <article class:list={['post', { hasToc: toc.length > 2 }]}>
+    <header>
+      <p class="meta"><span class="kind" data-kind={d.type}>{d.type}</span><time datetime={d.date.toISOString()}>{day(d.date)}</time></p>
+      <h1 dir="auto">{d.title}</h1>
+      {d.summary && <p class="lead" dir="auto">{d.summary}</p>}
+      {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    </header>
+    {toc.length > 2 && (
+      <nav class="toc" aria-label="On this page" dir={ar ? 'rtl' : 'ltr'}>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="prose" lang={d.lang} dir={ar ? 'rtl' : 'ltr'}><Content /></div>
+    {d.tags.length > 0 && <p class="tags">Tagged {d.tags.join(', ')}</p>}
+    <nav class="near" aria-label="More writeups">
+      {older && <a href={`/writeups/${older.id}/`}><span>Older</span><b dir="auto">{older.data.title}</b></a>}
+      {newer && <a class="newer" href={`/writeups/${newer.id}/`}><span>Newer</span><b dir="auto">{newer.data.title}</b></a>}
+    </nav>
+  </article>
+</Base>
+<script>
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const box = document.createElement('div');
+    box.className = 'code';
+    pre.replaceWith(box);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Copy';
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(pre.textContent!); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Press Ctrl+C'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    };
+    box.append(pre, b);
+  });
+</script>

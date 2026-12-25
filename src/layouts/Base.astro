@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/readex-pro/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/site.css';
+import me from '../../me.json';
+const { title, description = me.description, type = 'website' } = Astro.props;
+const full = title ? `${title} | ${me.name}` : `${me.name} (${me.handle})`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const here = (p: string) => (Astro.url.pathname.startsWith(p) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={me.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/card.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try { if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="brand" href="/" aria-label={`${me.name}, home`}>
+        <svg viewBox="0 0 40 38" aria-hidden="true"><path d="M0 0h40v9L20 38H7L26 10H0z" /></svg>
+        <span>{me.handle}</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/writeups/" aria-current={here('/writeups')}>Writeups</a>
+        <a href="/projects/" aria-current={here('/projects')}>Projects</a>
+        <a href="/about/" aria-current={here('/about')}>About</a>
+        <button id="theme" type="button" aria-label="Switch between dark and light">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="wrap foot">
+      <span>{me.name}</span>
+      {me.links.map((l) => <a href={l.url} rel="me">{l.label}</a>)}
+      <a href="/rss.xml">RSS</a>
+    </footer>
+    <script>
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const light = document.documentElement.dataset.theme !== 'light';
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        try { localStorage.theme = light ? 'light' : 'dark'; } catch {}
+      });
+    </script>
+  </body>
+</html>

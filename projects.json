@@ -1,0 +1,8 @@
+[
+  {
+    "name": "CyberSentinel",
+    "summary": "A web platform that detects network intrusions with machine learning. University team project; my part is the detection model, trained on the CIC-IDS2017 dataset.",
+    "made_with": ["Python", "Machine learning"],
+    "link": ""
+  }
+]

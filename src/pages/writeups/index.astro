@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts } from '../../lib/posts';
+const posts = await allPosts();
+const types = [...new Set(posts.map((p) => p.data.type))];
+---
+<Base title="Writeups">
+  <h1 class="page">Writeups</h1>
+  {posts.length > 5 && (
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search writeups" />
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button type="button" data-f="" aria-pressed="true">All</button>
+        {types.map((t) => <button type="button" data-f={t} aria-pressed="false">{t}</button>)}
+      </div>
+    </div>
+  )}
+  <PostList posts={posts} />
+  <p id="none" hidden>Nothing matches. Try a different word or pick All.</p>
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#q');
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chips button')];
+  const items = [...document.querySelectorAll<HTMLElement>('.posts li')];
+  let type = '';
+  const run = () => {
+    const s = q!.value.trim().toLowerCase();
+    let n = 0;
+    for (const li of items) {
+      const show = (!type || li.dataset.type === type) && li.textContent!.toLowerCase().includes(s);
+      li.hidden = !show;
+      if (show) n++;
+    }
+    document.getElementById('none')!.hidden = n > 0;
+  };
+  if (q) {
+    q.addEventListener('input', run);
+    chips.forEach((b) => b.addEventListener('click', () => {
+      type = b.dataset.f!;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      run();
+    }));
+  }
+</script>

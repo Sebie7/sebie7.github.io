@@ -1,0 +1,18 @@
+---
+import { day } from '../lib/posts';
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li data-type={p.data.type}>
+      <a href={`/writeups/${p.id}/`}>
+        <span class="kind" data-kind={p.data.type}>{p.data.type}</span>
+        <span class="what">
+          <strong dir="auto">{p.data.title}</strong>
+          {p.data.summary && <span dir="auto">{p.data.summary}</span>}
+        </span>
+        <time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>
