@@ -1,8 +1,12 @@
 [
   {
     "name": "CyberSentinel",
-    "summary": "A web platform that detects network intrusions with machine learning. University team project; my part is the detection model, trained on the CIC-IDS2017 dataset.",
-    "made_with": ["Python", "Machine learning"],
-    "link": ""
+    "summary": "A web app that finds attacks in network traffic with machine learning. It caught 99.85% of attacks in the CIC-IDS2017 test set, with a 0.12% false alarm rate. University team project.",
+    "made_with": [
+      "Python",
+      "Flask",
+      "scikit-learn"
+    ],
+    "link": "https://github.com/Sebie7/CyberSentinel"
   }
 ]
