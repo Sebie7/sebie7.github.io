@@ -62,16 +62,16 @@
   ],
   "competitions": [
     {
-      "name": "0xV01D CTF 2026",
-      "from": "3rd of 688 teams, with G4mra"
-    },
-    {
       "name": "ICMTC CTF 2026",
       "from": "19 of 20 challenges solved"
     },
     {
       "name": "Global Cyber Champion 2026",
       "from": "49th nationally"
+    },
+    {
+      "name": "0xV01D CTF 2026",
+      "from": "3rd of 688 teams, with G4mra"
     }
   ],
   "skills": [
