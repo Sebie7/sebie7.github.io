@@ -14,9 +14,24 @@
     "Open to penetration testing and AppSec internships."
   ],
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/amr-sebie-797704292/" },
-    { "label": "TryHackMe", "url": "https://tryhackme.com/p/Sebie" },
-    { "label": "GitHub", "url": "https://github.com/Sebie7" },
-    { "label": "Email", "url": "mailto:asoubea@gmail.com" }
-  ]
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/amr-sebie-797704292/"
+    },
+    {
+      "label": "TryHackMe",
+      "url": "https://tryhackme.com/p/Sebie"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Sebie7"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:asoubea@gmail.com"
+    }
+  ],
+  "status": "Open to internships",
+  "cv": "/Amr_Sebie_CV.pdf",
+  "photo": ""
 }

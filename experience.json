@@ -4,7 +4,9 @@
       "title": "CTF Player",
       "place": "0xDSC, Damietta Security Club",
       "when": "Oct 2024 to now",
-      "text": ["Formerly CTRL-X. At ICMTC 2026 the team solved 19 of 20 challenges."]
+      "text": [
+        "Formerly CTRL-X. At ICMTC 2026 the team solved 19 of 20 challenges."
+      ]
     },
     {
       "title": "Cyber Security & Penetration Testing Training",
@@ -19,21 +21,71 @@
       "title": "Linux Administration",
       "place": "National Telecommunication Institute (NTI)",
       "when": "Apr to Jun 2026",
-      "text": ["72 hours on Red Hat systems: users and permissions, networking, processes and system security."]
+      "text": [
+        "72 hours on Red Hat systems: users and permissions, networking, processes and system security."
+      ]
     },
     {
       "title": "CCNA Routing and Switching",
       "place": "NTI, at Creativa Innovation Hubs",
       "when": "Mar to May 2026",
-      "text": ["Addressing and subnetting, VLANs, routing, switching, ACLs and troubleshooting. Finished with 98%."]
+      "text": [
+        "Addressing and subnetting, VLANs, routing, switching, ACLs and troubleshooting. Finished with 98%."
+      ]
     }
   ],
   "certificates": [
-    { "name": "ITI Universities Pentesting Bootcamp 2026", "from": "CyberTalents and ITI" },
-    { "name": "Cyber Security (120 hours)", "from": "ITI" },
-    { "name": "Red Hat System Administration I and II (RH124, RH134)", "from": "Red Hat" },
-    { "name": "CCNA Routing and Switching training", "from": "NTI" },
-    { "name": "Linux Administration", "from": "NTI" },
-    { "name": "Cyber Security 101", "from": "TryHackMe" }
+    {
+      "name": "ITI Universities Pentesting Bootcamp 2026",
+      "from": "CyberTalents and ITI"
+    },
+    {
+      "name": "Cyber Security (120 hours)",
+      "from": "ITI"
+    },
+    {
+      "name": "Red Hat System Administration I and II (RH124, RH134)",
+      "from": "Red Hat"
+    },
+    {
+      "name": "CCNA Routing and Switching training",
+      "from": "NTI"
+    },
+    {
+      "name": "Linux Administration",
+      "from": "NTI"
+    },
+    {
+      "name": "Cyber Security 101",
+      "from": "TryHackMe"
+    }
+  ],
+  "competitions": [
+    {
+      "name": "0xV01D CTF 2026",
+      "from": "3rd of 688 teams, with G4mra"
+    },
+    {
+      "name": "ICMTC CTF 2026",
+      "from": "19 of 20 challenges solved"
+    },
+    {
+      "name": "Global Cyber Champion 2026",
+      "from": "49th nationally"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Web security",
+      "items": "OWASP Top 10, SQL injection, XSS, SSRF, broken access control, authentication bypass"
+    },
+    {
+      "name": "Networking and systems",
+      "items": "TCP/IP, VLANs, OSPF, ACLs, NAT, Linux (Red Hat, Kali)"
+    },
+    {
+      "name": "Tools and code",
+      "items": "Burp Suite, Nmap, Metasploit, Wireshark, Hydra, Gobuster, Python, Bash"
+    }
   ]
 }

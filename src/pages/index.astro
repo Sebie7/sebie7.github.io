@@ -4,18 +4,22 @@ import PostList from '../components/PostList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { allPosts } from '../lib/posts';
 import me from '../../me.json';
+import { skills } from '../../experience.json';
 import projects from '../../projects.json';
 const posts = await allPosts();
 ---
 <Base>
   <section class="hero">
     <div>
+      {me.photo && <img class="face" src={me.photo} alt={me.name} width="112" height="112" />}
       <h1>{me.name}</h1>
       <p class="role">{me.role}</p>
       <p>{me.headline}</p>
+      {me.status && <p class="status">{me.status}</p>}
       <div class="go">
         <a class="btn" href="/writeups/">Read the writeups</a>
-        <a href="/about/">More about me</a>
+        {me.cv && <a href={me.cv} download>Download CV</a>}
+        <a href="/about/">About me</a>
       </div>
     </div>
     <div class="term" role="img" aria-label="A terminal session that ends with reading a CTF flag">
@@ -34,5 +38,9 @@ const posts = await allPosts();
   <section>
     <div class="head"><h2>Projects</h2></div>
     <ProjectList projects={projects.slice(0, 4)} />
+  </section>
+  <section>
+    <div class="head"><h2>Skills</h2></div>
+    <dl class="skills">{skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items}</dd></div>)}</dl>
   </section>
 </Base>

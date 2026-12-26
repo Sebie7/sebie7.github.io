@@ -1,12 +1,14 @@
 [
   {
     "name": "CyberSentinel",
-    "summary": "A web app that finds attacks in network traffic with machine learning. It caught 99.85% of attacks in the CIC-IDS2017 test set, with a 0.12% false alarm rate. University team project.",
+    "summary": "A web platform that finds attacks in network traffic with machine learning, with user accounts, admin roles and an analysis history. It caught 99.85% of attacks in the CIC-IDS2017 test set, with a 0.12% false alarm rate. University team project.",
     "made_with": [
       "Python",
       "Flask",
       "scikit-learn"
     ],
-    "link": "https://github.com/Sebie7/CyberSentinel"
+    "link": "https://github.com/Sebie7/CyberSentinel",
+    "image": "/cybersentinel.webp",
+    "image_alt": "CyberSentinel results page showing detected attacks"
   }
 ]

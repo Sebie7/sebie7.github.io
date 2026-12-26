@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import me from '../../me.json';
-import { experience, certificates } from '../../experience.json';
+import { experience, competitions, certificates } from '../../experience.json';
 ---
 <Base title="About">
   <h1 class="page">About me</h1>
   <div class="prose">
     {me.about.map((p) => <p>{p}</p>)}
-    <p class="find">{me.links.map((l) => <a href={l.url} rel="me">{l.label}</a>)}</p>
+    <p class="find">{me.links.map((l) => <a href={l.url} rel="me">{l.label}</a>)}{me.cv && <a href={me.cv} download>Download CV</a>}</p>
     <h2>Experience and training</h2>
   </div>
   <ol class="jobs">
@@ -22,6 +22,10 @@ import { experience, certificates } from '../../experience.json';
       </li>
     ))}
   </ol>
+  <div class="prose"><h2>Competitions</h2></div>
+  <ul class="certs">
+    {competitions.map((c) => <li><span>{c.name}</span><span class="place">{c.from}</span></li>)}
+  </ul>
   <div class="prose"><h2>Certificates</h2></div>
   <ul class="certs">
     {certificates.map((c) => <li><span>{c.name}</span><span class="place">{c.from}</span></li>)}
