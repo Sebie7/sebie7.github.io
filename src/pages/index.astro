@@ -9,12 +9,22 @@ const posts = await allPosts();
 ---
 <Base>
   <section class="hero">
-    <svg class="seven" viewBox="0 0 40 38" aria-hidden="true"><path d="M0 0h40v9L20 38H7L26 10H0z" /></svg>
-    <h1>{me.name}</h1>
-    <p>{me.headline}</p>
-    <div class="go">
-      <a class="btn" href="/writeups/">Read the writeups</a>
-      <a href="/about/">More about me</a>
+    <div>
+      <h1>{me.name}</h1>
+      <p class="role">{me.role}</p>
+      <p>{me.headline}</p>
+      <div class="go">
+        <a class="btn" href="/writeups/">Read the writeups</a>
+        <a href="/about/">More about me</a>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="A terminal session that ends with reading a CTF flag">
+      <p><i>sebie7@ctf:~$</i> id</p>
+      <p>uid=33(www-data)</p>
+      <p><i>sebie7@ctf:~$</i> ./exploit</p>
+      <p class="ok">[+] got root</p>
+      <p><i>root@ctf:~#</i> cat flag.txt</p>
+      <p><mark>{me.flag}</mark></p>
     </div>
   </section>
   <section>

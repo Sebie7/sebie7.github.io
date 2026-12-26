@@ -4,7 +4,7 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/site.css';
 import me from '../../me.json';
 const { title, description = me.description, type = 'website' } = Astro.props;
-const full = title ? `${title} | ${me.name}` : `${me.name} (${me.handle})`;
+const full = title ? `${title} | ${me.name}` : `${me.name} | ${me.role}`;
 const url = new URL(Astro.url.pathname, Astro.site);
 const here = (p: string) => (Astro.url.pathname.startsWith(p) ? 'page' : undefined);
 ---

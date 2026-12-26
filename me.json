@@ -1,15 +1,22 @@
 {
   "name": "Amr Sebie",
   "handle": "Sebie7",
-  "headline": "I'm a cybersecurity student. I break web apps and write down how it went.",
-  "description": "Writeups and notes on web security, CTFs and labs by Amr Sebie.",
+  "role": "Web Application Security & Penetration Testing",
+  "headline": "I like figuring out how web apps work, then finding where they don't.",
+  "description": "Amr Sebie: web application security, penetration testing and CTF writeups.",
+  "flag": "flag{your_secure_website_is_my_next_target}",
   "about": [
-    "I'm Amr, a third-year Computers and Information student on the cybersecurity track in Egypt.",
-    "Most of my hands-on time goes into web penetration testing: PortSwigger labs, TryHackMe rooms and the OWASP Top 10. I'm learning to build with JavaScript and Node.js too, because it's easier to find a bug in something you know how to write.",
-    "I'm working toward application security. This site is where I keep the writeups, including the attempts that didn't work."
+    "I like figuring out how web apps work, then finding where they don't.",
+    "My focus is web application security and manual testing: access control, authentication, injection and logic flaws. I practice on PortSwigger labs and TryHackMe (top 2%), and I finished the eWPT course material.",
+    "I play CTFs with 0xDSC (formerly CTRL-X). At ICMTC 2026 we solved 19 of 20 challenges.",
+    "I build things too. CyberSentinel, a university team project, is a web platform that spots attacks in network traffic using machine learning.",
+    "Underneath all that is solid networking and Linux: CCNA training at NTI (98%) and Red Hat system administration.",
+    "Open to penetration testing and AppSec internships."
   ],
-  "focus": ["Web penetration testing", "Application security", "CTFs", "Linux"],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/Sebie7" }
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/amr-sebie-797704292/" },
+    { "label": "TryHackMe", "url": "https://tryhackme.com/p/Sebie" },
+    { "label": "GitHub", "url": "https://github.com/Sebie7" },
+    { "label": "Email", "url": "mailto:asoubea@gmail.com" }
   ]
 }

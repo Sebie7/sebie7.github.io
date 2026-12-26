@@ -14,6 +14,7 @@ Source of my security blog: https://sebie7.github.io
 ## Change the rest
 
 - `me.json`: name, headline, about text and links
+- `experience.json`: training and certificates on the About page
 - `projects.json`: the projects page
 
 If the Actions tab shows a red mark, the last change has a mistake in it. The old version of the site stays online until it's fixed.

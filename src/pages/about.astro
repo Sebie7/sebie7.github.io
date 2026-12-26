@@ -1,14 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import me from '../../me.json';
+import { experience, certificates } from '../../experience.json';
 ---
 <Base title="About">
   <h1 class="page">About me</h1>
   <div class="prose">
     {me.about.map((p) => <p>{p}</p>)}
-    <h2>What I work on</h2>
-    <ul>{me.focus.map((f) => <li>{f}</li>)}</ul>
-    <h2>Find me</h2>
-    <ul>{me.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}</ul>
+    <p class="find">{me.links.map((l) => <a href={l.url} rel="me">{l.label}</a>)}</p>
+    <h2>Experience and training</h2>
   </div>
+  <ol class="jobs">
+    {experience.map((e) => (
+      <li>
+        <span class="when">{e.when}</span>
+        <div>
+          <h3>{e.title}</h3>
+          <p class="place">{e.place}</p>
+          {e.text.map((t) => <p>{t}</p>)}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="prose"><h2>Certificates</h2></div>
+  <ul class="certs">
+    {certificates.map((c) => <li><span>{c.name}</span><span class="place">{c.from}</span></li>)}
+  </ul>
 </Base>

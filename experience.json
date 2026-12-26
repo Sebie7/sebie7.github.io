@@ -1,0 +1,39 @@
+{
+  "experience": [
+    {
+      "title": "CTF Player",
+      "place": "0xDSC, Damietta Security Club",
+      "when": "Oct 2024 to now",
+      "text": ["Formerly CTRL-X. At ICMTC 2026 the team solved 19 of 20 challenges."]
+    },
+    {
+      "title": "Cyber Security & Penetration Testing Training",
+      "place": "Information Technology Institute (ITI)",
+      "when": "Jul to Nov 2026",
+      "text": [
+        "Stage 1, summer training (120 hours): computer networks, advanced networking, cyber security essentials, ethical hacking and Huawei Cloud.",
+        "Stage 2, Pentesting Bootcamp with CyberTalents (8 weeks): information gathering and scanning, vulnerability assessment, web application security, exploitation and post-exploitation, with hands-on labs and a final individual CTF."
+      ]
+    },
+    {
+      "title": "Linux Administration",
+      "place": "National Telecommunication Institute (NTI)",
+      "when": "Apr to Jun 2026",
+      "text": ["72 hours on Red Hat systems: users and permissions, networking, processes and system security."]
+    },
+    {
+      "title": "CCNA Routing and Switching",
+      "place": "NTI, at Creativa Innovation Hubs",
+      "when": "Mar to May 2026",
+      "text": ["Addressing and subnetting, VLANs, routing, switching, ACLs and troubleshooting. Finished with 98%."]
+    }
+  ],
+  "certificates": [
+    { "name": "ITI Universities Pentesting Bootcamp 2026", "from": "CyberTalents and ITI" },
+    { "name": "Cyber Security (120 hours)", "from": "ITI" },
+    { "name": "Red Hat System Administration I and II (RH124, RH134)", "from": "Red Hat" },
+    { "name": "CCNA Routing and Switching training", "from": "NTI" },
+    { "name": "Linux Administration", "from": "NTI" },
+    { "name": "Cyber Security 101", "from": "TryHackMe" }
+  ]
+}
