@@ -50,7 +50,11 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; text-wrap: balance; margin: 0; 
 .term p:nth-child(6) { animation-delay: 1.8s; }
 .hero .status { display: flex; align-items: center; gap: .55rem; font-size: 1rem; font-weight: 400; margin: -1rem 0 1.6rem; }
 .status::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: #35c27f; }
-.face { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 1.4rem; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 3.5rem; align-items: start; }
+.intro figure { margin: 2.6rem 0 0; }
+.intro figure img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.intro figcaption { margin-top: .7rem; color: var(--soft); font-size: .95rem; }
+@media (max-width: 56rem) { .intro { grid-template-columns: 1fr; gap: 0; } .intro figure { max-width: 26rem; margin-top: 1rem; } }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; margin: 0; }
 .skills dt { font-weight: 500; font-size: 1.1rem; }
 .skills dd { margin: .3rem 0 0; color: var(--soft); }

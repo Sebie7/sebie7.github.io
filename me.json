@@ -33,5 +33,8 @@
   ],
   "status": "Open to internships",
   "cv": "/Amr_Sebie_CV.pdf",
-  "photo": ""
+  "about_photo": {
+    "image": "/with-ebrahim-hegazy.webp",
+    "caption": "With my mentor, Ebrahim Hegazy"
+  }
 }
