@@ -7,7 +7,7 @@
   "flag": "flag{your_secure_website_is_my_next_target}",
   "about": [
     "I like figuring out how web apps work, then finding where they don't.",
-    "My focus is web application security and manual testing: access control, authentication, injection and logic flaws. I practice on PortSwigger labs and TryHackMe (top 2%), and I finished the eWPT course material.",
+    "My focus is web application security and manual testing: access control, authentication, injection and logic flaws. I practice on PortSwigger labs and TryHackMe (top 2%), and I finished the OSCP, eJPT and eWPT course material. I'm currently working through the eWPTX, CWES and CPTS course material.",
     "I play CTFs with 0xDSC (formerly CTRL-X). At ICMTC 2026 we solved 19 of 20 challenges.",
     "I build things too. CyberSentinel, a university team project, is a web platform that spots attacks in network traffic using machine learning.",
     "Underneath all that is solid networking and Linux: CCNA training at NTI (98%) and Red Hat system administration.",
